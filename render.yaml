@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: ironhold-coop
+    runtime: node
+    plan: free
+    buildCommand: unzip -oq Ironhold_3.3_Public_Host.zip -d game && cd game && npm test && npm run test:integration
+    startCommand: cd game && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: PUBLIC_HOST
+        value: "1"
+      - key: NODE_VERSION
+        value: "22"
